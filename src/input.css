@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Pretendard', system-ui, sans-serif;
+  --color-ink: #070b12;
+  --color-accent: #38bdf8;
+}
