@@ -400,14 +400,12 @@
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
   </script>
 
-  <!-- WebGL Fluid intro splash -->
-  <script src="https://cdn.jsdelivr.net/npm/webgl-fluid@0.4"></script>
+  <!-- WebGL Fluid intro splash: desktop(fine pointer)만, 유휴 시점에 지연 로드 -->
   <script>
     (function () {
       window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
       var intro = document.getElementById('introScreen');
       if (!intro) return;
-      var KEY = 'imbIntroSeen';
       var html = document.documentElement, body = document.body;
       function closeIntro() {
         intro.style.opacity = '0';
@@ -419,21 +417,35 @@
       intro.style.transition = 'opacity .8s ease';
       var btn = document.getElementById('introEnter');
       if (btn) btn.addEventListener('click', closeIntro);
+
+      var isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var c = document.getElementById('introFluid');
-      if (c && typeof WebGLFluid !== 'undefined') {
+      if (!c || !isFinePointer || reduceMotion) return;
+
+      function initFluid() {
+        if (typeof WebGLFluid === 'undefined') return;
         try {
           WebGLFluid(c, {
-            TRIGGER: 'hover', IMMEDIATE: true, AUTO: true, INTERVAL: 2700,
-            SIM_RESOLUTION: 128, DYE_RESOLUTION: 1024, CAPTURE_RESOLUTION: 512,
+            TRIGGER: 'hover', IMMEDIATE: true, AUTO: false,
+            SIM_RESOLUTION: 64, DYE_RESOLUTION: 512, CAPTURE_RESOLUTION: 512,
             DENSITY_DISSIPATION: 1.2, VELOCITY_DISSIPATION: 0.5, PRESSURE: 0.8, PRESSURE_ITERATIONS: 20,
-            CURL: 38, SPLAT_RADIUS: 0.35, SPLAT_FORCE: 3500, SPLAT_COUNT: 10,
+            CURL: 38, SPLAT_RADIUS: 0.35, SPLAT_FORCE: 3500, SPLAT_COUNT: 6,
             SHADING: true, COLORFUL: true, COLOR_UPDATE_SPEED: 5,
             BACK_COLOR: { r: 5, g: 9, b: 16 }, TRANSPARENT: false,
-            BLOOM: true, BLOOM_INTENSITY: 0.8, BLOOM_THRESHOLD: 0.55,
-            SUNRAYS: true, SUNRAYS_WEIGHT: 1.0
+            BLOOM: false, SUNRAYS: false
           });
         } catch (e) {}
       }
+      function loadFluidScript() {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/webgl-fluid@0.4';
+        s.onload = initFluid;
+        document.body.appendChild(s);
+      }
+      // 초기 렌더/인터랙션을 방해하지 않도록 유휴 시점에 로드
+      if ('requestIdleCallback' in window) requestIdleCallback(loadFluidScript, { timeout: 1500 });
+      else setTimeout(loadFluidScript, 200);
     })();
   </script>
 </body>
