@@ -46,6 +46,22 @@
 <body class="bg-ink text-zinc-100 antialiased mesh">
   <div class="noise"></div>
 
+  <!-- INTRO SPLASH -->
+  <div id="introScreen" class="fixed inset-0 z-[100] bg-ink flex items-center justify-center overflow-hidden">
+    <canvas id="introFluid" class="absolute inset-0 w-full h-full"></canvas>
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(circle at 50% 42%, rgba(7,11,18,0.05), rgba(7,11,18,0.72) 76%)"></div>
+    <div class="relative z-10 text-center px-6 select-none pointer-events-none">
+      <img src="assets/img/logo-imb.png" alt="IMB" class="h-16 w-16 mx-auto object-contain rounded-2xl ring-1 ring-white/10 mb-7 opacity-95">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-accent mb-4">Industrial Materials · UFB Solutions</p>
+      <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight break-keep-all">초미세기포 기술로<br>물의 가치를 높입니다</h1>
+      <p class="mt-5 text-[15px] md:text-base text-zinc-300 break-keep-all">㈜아이엠비 · i-UFB</p>
+      <button id="introEnter" type="button" class="pointer-events-auto mt-10 inline-flex items-center gap-3 rounded-full bg-accent text-ink font-semibold text-base px-9 py-4 hover:scale-[1.03] active:scale-[0.98] hover:shadow-[0_0_40px_rgba(56,189,248,0.35)] transition">
+        들어가기
+        <span class="w-7 h-7 rounded-full bg-black/10 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
+      </button>
+    </div>
+  </div>
+
   <!-- NAV -->
   <header class="fixed top-0 inset-x-0 z-40 flex justify-center px-4">
     <nav class="mt-4 w-full max-w-5xl rounded-full backdrop-blur-xl bg-white/[0.06] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-5 sm:px-6 py-3 flex items-center justify-between">
@@ -56,11 +72,15 @@
       <div class="hidden md:flex items-center gap-7 text-[14px] text-zinc-300">
         <a href="about/index.html" class="hover:text-white ease-supa">회사소개</a>
         <a href="business/index.html" class="hover:text-white ease-supa">소재 솔루션</a>
-        <a href="ufb/index.html" class="hover:text-white ease-supa">i-UFB</a>
+        <a href="ufb/index.html" class="hover:text-white ease-supa">i-UFB 라인업</a>
         <a href="ufb-features/index.html" class="hover:text-white ease-supa">UFB 특성</a>
         <a href="contact/index.html" class="hover:text-white ease-supa">오시는 길</a>
       </div>
       <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center rounded-full bg-white/5 border border-white/10 text-[12px] font-semibold overflow-hidden">
+          <span class="px-3 py-1.5 bg-accent text-ink">KR</span>
+          <a href="/en/index.html" class="px-3 py-1.5 text-zinc-400 hover:text-white ease-supa">EN</a>
+        </div>
         <a href="contact/index.html" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-accent text-ink font-semibold text-[14px] px-5 py-2.5 hover:scale-[1.02] active:scale-[0.98] ease-supa">
           문의하기
           <span class="w-6 h-6 rounded-full bg-black/10 flex items-center justify-center"><iconify-icon icon="solar:arrow-right-linear"></iconify-icon></span>
@@ -81,9 +101,10 @@
       </button>
       <a href="about/index.html" class="hover:text-accent ease-supa">회사소개</a>
       <a href="business/index.html" class="hover:text-accent ease-supa">소재 솔루션</a>
-      <a href="ufb/index.html" class="hover:text-accent ease-supa">i-UFB 솔루션</a>
+      <a href="ufb/index.html" class="hover:text-accent ease-supa">i-UFB 라인업</a>
       <a href="ufb-features/index.html" class="hover:text-accent ease-supa">UFB 특성</a>
       <a href="contact/index.html" class="hover:text-accent ease-supa">오시는 길 · 문의</a>
+      <a href="/en/index.html" class="text-base text-zinc-400 hover:text-accent ease-supa">English</a>
     </div>
   </div>
 
@@ -146,11 +167,9 @@
     <div class="relative max-w-7xl mx-auto overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
       <div class="marquee flex items-center gap-20 w-max">
         <img src="assets/img/logo-iufb.png" alt="i-UFB 초미세기포 발생기 브랜드" class="h-12 object-contain rounded-lg opacity-90" loading="lazy" decoding="async">
-        <img src="assets/img/logo-esion.png" alt="ESION 흡음재 브랜드" class="h-9 object-contain rounded-lg opacity-80" loading="lazy" decoding="async">
         <img src="assets/img/logo-dustlite.png" alt="DUSTLITE 필터 브랜드" class="h-10 object-contain rounded-lg opacity-90" loading="lazy" decoding="async">
         <span class="text-xl font-bold tracking-tight text-zinc-400">㈜아이엠비</span>
         <img src="assets/img/logo-iufb.png" alt="" aria-hidden="true" class="h-12 object-contain rounded-lg opacity-90" loading="lazy" decoding="async">
-        <img src="assets/img/logo-esion.png" alt="" aria-hidden="true" class="h-9 object-contain rounded-lg opacity-80" loading="lazy" decoding="async">
         <img src="assets/img/logo-dustlite.png" alt="" aria-hidden="true" class="h-10 object-contain rounded-lg opacity-90" loading="lazy" decoding="async">
         <span class="text-xl font-bold tracking-tight text-zinc-400">㈜아이엠비</span>
       </div>
@@ -192,7 +211,7 @@
             <div>
               <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:layers-bold-duotone"></iconify-icon></div>
               <h3 class="mt-5 text-2xl font-bold tracking-tight break-keep-all">산업용 소재 솔루션</h3>
-              <p class="mt-3 text-zinc-400 leading-relaxed break-keep-all">자동차 흡음 소재, 산업용 부직포·필터, 기능성 복합 소재까지 — 요구 물성과 공정 조건에 맞는 소재를 제안합니다.</p>
+              <p class="mt-3 text-zinc-400 leading-relaxed break-keep-all">산업용 부직포·필터, 기능성 복합 소재까지 — 요구 물성과 공정 조건에 맞는 소재를 제안합니다.</p>
             </div>
             <span class="self-end w-11 h-11 rounded-full bg-white/10 border border-white/10 flex items-center justify-center group-hover:translate-x-1 group-hover:bg-accent group-hover:text-ink ease-supa"><iconify-icon icon="solar:arrow-right-linear" class="text-xl"></iconify-icon></span>
           </div>
@@ -250,7 +269,7 @@
 
         <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
           <div class="md:order-2 rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-1.5">
-            <img src="assets/img/products/a10l.jpg" alt="i-UFB 노즐 15A10L" class="rounded-[calc(2rem-0.375rem)] w-full object-cover" loading="lazy" decoding="async">
+            <img src="assets/img/products/a10l.jpg" alt="i-UFB 노즐 15A11L" class="rounded-[calc(2rem-0.375rem)] w-full object-cover" loading="lazy" decoding="async">
           </div>
           <div class="md:order-1">
             <p class="text-accent text-sm font-semibold tracking-wide">i-UFB 노즐</p>
@@ -259,7 +278,7 @@
             <ul class="mt-5 flex flex-wrap gap-2 text-[12px] text-zinc-400">
               <li class="rounded-full bg-white/5 border border-white/10 px-3 py-1">15A5L</li>
               <li class="rounded-full bg-white/5 border border-white/10 px-3 py-1">15A8L</li>
-              <li class="rounded-full bg-white/5 border border-white/10 px-3 py-1">15A10L</li>
+              <li class="rounded-full bg-white/5 border border-white/10 px-3 py-1">15A11L</li>
               <li class="rounded-full bg-white/5 border border-white/10 px-3 py-1">20A20L</li>
             </ul>
           </div>
@@ -303,7 +322,7 @@
           <div class="shrink-0 w-11 h-11 rounded-xl bg-accent/10 border border-accent/20 text-accent flex items-center justify-center text-xl"><iconify-icon icon="solar:graph-new-up-bold-duotone"></iconify-icon></div>
           <div>
             <h3 class="font-bold text-lg break-keep-all">다양한 산업 경험</h3>
-            <p class="mt-1.5 text-zinc-400 text-[15px] leading-relaxed break-keep-all">자동차 소재, 필터, 기능성 부직포, 초미세기포 응용까지 — 여러 산업에서 쌓은 경험으로 문제를 다각도로 분석합니다.</p>
+            <p class="mt-1.5 text-zinc-400 text-[15px] leading-relaxed break-keep-all">필터, 기능성 부직포, 초미세기포 응용까지 — 여러 산업에서 쌓은 경험으로 문제를 다각도로 분석합니다.</p>
           </div>
         </div>
         <div class="reveal rounded-[1.5rem] bg-white/5 ring-1 ring-white/10 p-6 md:p-7 flex gap-5" style="--i:3">
@@ -325,14 +344,12 @@
         <h2 class="mt-5 text-3xl md:text-4xl font-bold tracking-tight leading-snug break-keep-all">이런 분야에 적용됩니다</h2>
       </div>
       <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:1"><iconify-icon icon="solar:wheel-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">자동차 부품·소재</p></div>
-        <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:2"><iconify-icon icon="solar:filter-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">산업용 필터·클린룸</p></div>
+        <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:1"><iconify-icon icon="solar:filter-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">산업용 필터·클린룸</p></div>
         <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:3"><iconify-icon icon="solar:leaf-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">농업 수질·생육 개선</p></div>
         <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:4"><iconify-icon icon="solar:cow-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">축산 악취·수질 관리</p></div>
         <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:5"><iconify-icon icon="solar:water-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">수산 양식 환경</p></div>
         <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:6"><iconify-icon icon="solar:washing-machine-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">산업 세척·살균</p></div>
-        <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:7"><iconify-icon icon="solar:home-2-bold-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">건축 완충·흡음재</p></div>
-        <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:8"><iconify-icon icon="ph:recycle-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">친환경·재활용 소재</p></div>
+        <div class="reveal rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 text-center hover:ring-accent/40 ease-supa" style="--i:7"><iconify-icon icon="ph:recycle-duotone" class="text-3xl text-accent"></iconify-icon><p class="mt-3 font-semibold text-[15px] break-keep-all">친환경·재활용 소재</p></div>
       </div>
     </div>
   </section>
@@ -376,12 +393,12 @@
       <div class="md:col-span-3 text-[14px] text-zinc-400 flex md:flex-col gap-4 md:gap-2.5 md:items-end">
         <a href="about/index.html" class="hover:text-white ease-supa">회사소개</a>
         <a href="business/index.html" class="hover:text-white ease-supa">소재 솔루션</a>
-        <a href="ufb/index.html" class="hover:text-white ease-supa">i-UFB</a>
+        <a href="ufb/index.html" class="hover:text-white ease-supa">i-UFB 라인업</a>
         <a href="ufb-features/index.html" class="hover:text-white ease-supa">UFB 특성</a>
         <a href="contact/index.html" class="hover:text-white ease-supa">오시는 길</a>
       </div>
     </div>
-    <p class="mt-10 text-center text-[12px] text-zinc-600">© 2026 IMB Co., Ltd. All rights reserved. · www.ufb.co.kr</p>
+    <p class="mt-10 text-center text-[12px] text-zinc-600">© 2026 IMB Co., Ltd. All rights reserved. · <a href="/sitemap/index.html" class="hover:text-zinc-400 ease-supa">사이트맵</a> · www.ufb.co.kr</p>
   </footer>
 
   <script>
@@ -391,6 +408,43 @@
     document.getElementById('menuBtn').addEventListener('click', () => menu.classList.remove('hidden'));
     document.getElementById('menuClose').addEventListener('click', () => menu.classList.add('hidden'));
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+  </script>
+
+  <!-- WebGL Fluid intro splash -->
+  <script src="https://cdn.jsdelivr.net/npm/webgl-fluid@0.4"></script>
+  <script>
+    (function () {
+      window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+      var intro = document.getElementById('introScreen');
+      if (!intro) return;
+      var KEY = 'imbIntroSeen';
+      var html = document.documentElement, body = document.body;
+      function closeIntro() {
+        intro.style.opacity = '0';
+        intro.style.pointerEvents = 'none';
+        html.style.overflow = ''; body.style.overflow = '';
+        setTimeout(function () { intro.style.display = 'none'; }, 800);
+      }
+      html.style.overflow = 'hidden'; body.style.overflow = 'hidden';
+      intro.style.transition = 'opacity .8s ease';
+      var btn = document.getElementById('introEnter');
+      if (btn) btn.addEventListener('click', closeIntro);
+      var c = document.getElementById('introFluid');
+      if (c && typeof WebGLFluid !== 'undefined') {
+        try {
+          WebGLFluid(c, {
+            TRIGGER: 'hover', IMMEDIATE: true, AUTO: true, INTERVAL: 2700,
+            SIM_RESOLUTION: 128, DYE_RESOLUTION: 1024, CAPTURE_RESOLUTION: 512,
+            DENSITY_DISSIPATION: 1.2, VELOCITY_DISSIPATION: 0.5, PRESSURE: 0.8, PRESSURE_ITERATIONS: 20,
+            CURL: 38, SPLAT_RADIUS: 0.35, SPLAT_FORCE: 3500, SPLAT_COUNT: 10,
+            SHADING: true, COLORFUL: true, COLOR_UPDATE_SPEED: 5,
+            BACK_COLOR: { r: 5, g: 9, b: 16 }, TRANSPARENT: false,
+            BLOOM: true, BLOOM_INTENSITY: 0.8, BLOOM_THRESHOLD: 0.55,
+            SUNRAYS: true, SUNRAYS_WEIGHT: 1.0
+          });
+        } catch (e) {}
+      }
+    })();
   </script>
 </body>
 </html>
