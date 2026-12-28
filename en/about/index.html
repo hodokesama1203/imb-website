@@ -23,6 +23,9 @@
     .mesh { background-image: radial-gradient(600px 400px at 12% 8%, rgba(56,189,248,0.10), transparent 60%), radial-gradient(700px 500px at 88% 30%, rgba(56,189,248,0.06), transparent 60%); }
     .noise { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    /* Certification cards: 2 (quality) + 3 on desktop, last card full-width on tablet */
+    @media (min-width:640px) and (max-width:1023.98px){.cert-grid>:last-child{grid-column:1/-1}}
+    @media (min-width:1024px){.cert-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.cert-grid>*{grid-column:span 2}.cert-grid>:nth-child(-n+2){grid-column:span 3}}
   </style>
 </head>
 <body class="bg-ink text-zinc-100 antialiased mesh">
@@ -76,7 +79,7 @@
         <div class="mt-8 grid grid-cols-3 gap-6 max-w-md">
           <div><p class="text-2xl md:text-3xl font-bold text-white">2020</p><p class="mt-1 text-[13px] text-zinc-500">Founded</p></div>
           <div><p class="text-2xl md:text-3xl font-bold text-white">16</p><p class="mt-1 text-[13px] text-zinc-500">Patents filed / granted</p></div>
-          <div><p class="text-2xl md:text-3xl font-bold text-white">1</p><p class="mt-1 text-[13px] text-zinc-500">Int'l quality certs</p></div>
+          <div><p class="text-2xl md:text-3xl font-bold text-white">2</p><p class="mt-1 text-[13px] text-zinc-500">Int'l quality certs</p></div>
         </div>
       </div>
       <div class="lg:col-span-5 reveal in" style="--i:2">
@@ -265,11 +268,17 @@
           <h2 class="mt-5 text-3xl md:text-4xl font-bold tracking-tight leading-snug break-keep-all">Certifications &amp; awards</h2>
           <p class="mt-4 text-zinc-400 leading-relaxed break-keep-all">Our quality management systems and technology·export achievements are recognized by accredited bodies.</p>
         </div>
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:1"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:medal-ribbons-star-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">KS Q ISO 9001 : 2015</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">QMS (industrial filters)</p><p class="mt-2 text-[12px] text-zinc-500">By kiwa · Reg. KQ 233272<br>Issued 2023.08.30 · Valid to 2026.08.29</p></div>
+        <div class="cert-grid mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:1">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:shield-check-bold-duotone"></iconify-icon></div>
+            <h3 class="mt-5 font-bold text-lg">IATF 16949 : 2016</h3>
+            <p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">Automotive QMS (sound-absorbing materials)</p>
+            <p class="mt-2 text-[12px] text-zinc-500">By NQA · IATF No. 0597111<br>Valid 2026.02.03 – 2029.02.02</p>
+          </div>
+          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:2"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:medal-ribbons-star-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">KS Q ISO 9001 : 2015</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">QMS (industrial filters)</p><p class="mt-2 text-[12px] text-zinc-500">By kiwa · Reg. KQ 233272<br>Valid 2026.08.30 – 2029.08.29</p></div>
           <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:3"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:rocket-2-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">Venture Enterprise</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">Innovation-growth type</p><p class="mt-2 text-[12px] text-zinc-500">First 2023 · renewed, valid 2026.05.31 – 2029.05.30</p></div>
-          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:5"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:global-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">Approved Exporter (AEX)</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">Korea-EU · Korea-China FTA · Seoul Customs</p><p class="mt-2 text-[12px] text-zinc-500">Authorisation No. 010-23-200536 · 2023.11.21</p></div>
-          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:6"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:cup-star-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">One-Million-Dollar Export Tower</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">62nd Trade Day · Presidential citation</p><p class="mt-2 text-[12px] text-zinc-500">2025.12.05</p></div>
+          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:4"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:global-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">Approved Exporter (AEX)</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">Korea-EU · Korea-China FTA · Seoul Customs</p><p class="mt-2 text-[12px] text-zinc-500">Authorisation No. 010-23-200536 · 2023.11.21</p></div>
+          <div class="reveal rounded-[2rem] bg-white/5 ring-1 ring-white/10 p-7" style="--i:5"><div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl"><iconify-icon icon="solar:cup-star-bold-duotone"></iconify-icon></div><h3 class="mt-5 font-bold text-lg">One-Million-Dollar Export Tower</h3><p class="mt-1.5 text-zinc-400 text-[14px] break-keep-all">62nd Trade Day · Presidential citation</p><p class="mt-2 text-[12px] text-zinc-500">2025.12.05</p></div>
         </div>
         <p class="reveal mt-6 text-[12px] text-zinc-500 break-keep-all">※ Based on documents issued by accredited bodies. Original certificate images may be added to a gallery later.</p>
       </div>
