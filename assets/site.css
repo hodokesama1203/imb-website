@@ -8,7 +8,7 @@
   --ink: #191d1f;
   --soft: #4d5558;
   --line: #c9cfd0;
-  --blue: #1627ff;       /* 로고 파랑 */
+  --blue: #2b3894;       /* 로고 파랑 */
   --head: "KIMM", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --body: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --gap: clamp(64px, 9vw, 128px);
@@ -44,7 +44,7 @@ h2 + .lead { margin-top: 16px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 24px; border: 1px solid var(--ink); border-radius: 3px; font-weight: 600; text-decoration: none; line-height: 1.35; text-align: center; }
 .btn:hover { background: var(--ink); color: #fff; }
 .btn.main { background: var(--blue); border-color: var(--blue); color: #fff; }
-.btn.main:hover { background: #0c18bd; border-color: #0c18bd; }
+.btn.main:hover { background: #1e2869; border-color: #1e2869; }
 
 /* 머리말 */
 .top { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
